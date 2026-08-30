@@ -13,6 +13,9 @@ class TestSlugify(unittest.TestCase):
     def test_extra_whitespace(self):
         self.assertEqual(slugify("  Hello   World  "), "hello-world")
 
+    def test_no_valid_characters(self):
+        self.assertEqual(slugify("!!!"), "")
+
 
 if __name__ == "__main__":
     unittest.main()
